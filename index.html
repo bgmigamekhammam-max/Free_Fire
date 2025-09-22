@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Fire Tournament Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        color: #ffffff;
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.5)
+          ),
+          url("https://res.cloudinary.com/dom1itlkl/image/upload/v1758560003/94e205ef1cbdeb34e6f3fe388b3e3ab4_nuuolc.jpg");
+        background-size: cover;
+        background-position: center top;
+        background-attachment: fixed;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        margin-top: 10vh;
+      }
+
+      .form_container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        text-align: center;
+        margin-top: 40vh; /* Start below the background text */
+        margin-bottom: 50px;
+      }
+
+      .registration_form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        border: 1px solid #ffb83d55;
+      }
+
+      .input_row {
+        display: flex;
+        gap: 15px;
+        width: 100%;
+      }
+
+      .form_input {
+        width: 100%;
+        height: 50px;
+        border-radius: 8px;
+        border: 1px solid #555;
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 0 15px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #333;
+        text-align: center;
+        outline: none;
+        transition: all 0.3s ease;
+      }
+
+      .form_input.full_width {
+        max-width: 100%;
+      }
+
+      .form_input::placeholder {
+        color: #666;
+        font-weight: 600;
+      }
+
+      .form_input:focus {
+        border: 2px solid #ffb83d;
+        box-shadow: 0 0 8px rgba(255, 184, 61, 0.5);
+      }
+
+      .submit_btn {
+        background-color: #ffb83d;
+        color: #000;
+        border: none;
+        border-radius: 50px;
+        padding: 15px 60px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .submit_btn:hover {
+        background-color: #ff9f00;
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      .submit_btn:active {
+        transform: scale(0.98);
+      }
+
+      .event_details {
+        font-weight: 700;
+        margin-top: 5px;
+        text-align: center;
+        width: 100%;
+      }
+
+      .details_line_1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: #ffb83d;
+      }
+
+      .details_line_2 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 10px;
+      }
+
+      .deadline_banner {
+        background-color: #f7ca18;
+        color: #000000;
+        font-weight: 700;
+        padding: 12px 25px;
+        border-radius: 8px;
+        margin-top: 15px;
+        width: 100%;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Spacing adjustments */
+      .spacer {
+        height: 15px;
+      }
+
+      /* Form section labels */
+      .form_section {
+        width: 100%;
+        text-align: left;
+        margin-top: 3px;
+        margin-bottom: 5px;
+        color: #ffb83d;
+        font-size: 1.2rem;
+        border-bottom: 2px solid #ffb83d;
+        padding-bottom: 5px;
+      }
+
+      /* Popup Modal */
+      .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.85);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        padding: 20px;
+      }
+
+      .popup_content {
+        background: #222;
+        color: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        max-width: 350px;
+        width: 100%;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.8);
+        animation: popIn 0.3s ease-out;
+      }
+
+      @keyframes popIn {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      .popup_content.success {
+        border: 2px solid #28a745;
+      }
+
+      .popup_content.error {
+        border: 2px solid #dc3545;
+      }
+
+      .popup button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        background: #ffb83d;
+        color: #000;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .popup button:hover {
+        background: #ff9f00;
+        transform: scale(1.05);
+      }
+
+      /* Loading spinner */
+      .loader {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border: 5px solid #ffb83d;
+        border-bottom-color: transparent;
+        border-radius: 50%;
+        animation: rotation 1s linear infinite;
+        margin: 20px auto;
+      }
+
+      @keyframes rotation {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Scroll indicator */
+      .scroll-indicator {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(255, 184, 61, 0.8);
+        color: #000;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: bold;
+        z-index: 100;
+        display: none;
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        40% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+        60% {
+          transform: translateX(-50%) translateY(-5px);
+        }
+      }
+
+      /* Media Queries for Responsiveness */
+      @media (max-width: 768px) {
+        body {
+          background-position: center top;
+          padding: 15px;
+        }
+        
+        .container {
+          margin-top: 5vh;
+        }
+        
+        .form_container {
+          margin-top: 35vh;
+        }
+        
+        .details_line_1 {
+          font-size: 1.5rem;
+        }
+        
+        .details_line_2 {
+          font-size: 1.6rem;
+        }
+        
+        .registration_form {
+          padding: 20px 15px;
+        }
+        
+        .scroll-indicator {
+          display: block;
+        }
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 10px;
+          background-position: center top;
+        }
+        
+        .form_container {
+          margin-top: 30vh;
+        }
+        
+        .input_row {
+          flex-direction: column;
+          gap: 12px;
+        }
+        
+        .details_line_1 {
+          font-size: 1.3rem;
+          white-space: normal;
+        }
+        
+        .details_line_2 {
+          font-size: 1.3rem;
+          white-space: normal;
+          line-height: 1.4;
+        }
+        
+        .deadline_banner {
+          margin-bottom: 25px;
+          padding: 10px 15px;
+          font-size: 0.9rem;
+        }
+        
+        .form_input {
+          height: 45px;
+          font-size: 0.95rem;
+        }
+        
+        .submit_btn {
+          padding: 12px 40px;
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .form_container {
+          margin-top: 25vh;
+        }
+        
+        .details_line_1 {
+          font-size: 1.1rem;
+        }
+        
+        .details_line_2 {
+          font-size: 1.1rem;
+        }
+        
+        .registration_form {
+          padding: 15px 10px;
+        }
+        
+        .form_input {
+          height: 42px;
+          font-size: 0.9rem;
+        }
+        
+        .submit_btn {
+          padding: 10px 35px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .form_container {
+          margin-top: 20vh;
+        }
+        
+        .details_line_1,
+        .details_line_2 {
+          font-size: 1rem;
+        }
+        
+        .deadline_banner {
+          font-size: 0.8rem;
+          padding: 8px 12px;
+        }
+      }
+
+      /* Improved focus styles for accessibility */
+      .form_input:focus,
+      .submit_btn:focus {
+        outline: 2px solid #ffb83d;
+        outline-offset: 2px;
+      }
+
+      /* Animation for form elements */
+      .registration_form {
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-indicator">⬆️ Scroll up to see the form</div>
+    
+    <div class="container">
+      <div class="form_container">
+        <form class="registration_form" id="tournamentForm">
+          <input type="hidden" name="access_key" value="ce4a4d58-3b7c-42eb-a1d6-7927bcd8e6b1"/>
+
+          <div class="form_section">TEAM INFORMATION</div>
+          
+          <input class="form_input full_width" type="text" name="team_name" placeholder="TEAM NAME" required/>
+          
+          <div class="spacer"></div>
+
+          <div class="form_section">TEAM CAPTAIN</div>
+          
+          <div class="input_row">
+            <input class="form_input" type="text" name="captain_name" placeholder="CAPTAIN NAME" required/>
+            <input class="form_input" type="tel" name="captain_contact" placeholder="CONTACT NUMBER" pattern="[0-9]{10}"maxlength="10" required
+              oninvalid="this.setCustomValidity('Please enter a valid 10-digit mobile number')"
+              oninput="this.setCustomValidity('')"/>
+          </div>
+          
+          <div class="spacer"></div>
+
+          <div class="form_section">TEAM MEMBERS</div>
+          
+          <div class="input_row">
+            <input class="form_input" type="text" name="player_1_name" placeholder="PLAYER 1 NAME" required/>
+            <input class="form_input" type="tel" name="player_1_contact" placeholder="CONTACT NUMBER" pattern="[0-9]{10}" maxlength="10" required
+              oninvalid="this.setCustomValidity('Please enter a valid 10-digit mobile number')"
+              oninput="this.setCustomValidity('')"/>
+          </div>
+          
+          <div class="spacer"></div>
+
+          <div class="input_row">
+            <input class="form_input" type="text" name="player_2_name"
+            placeholder="PLAYER 2 NAME" required/>
+            <input class="form_input" type="tel" name="player_2_contact" placeholder="CONTACT NUMBER"
+              pattern="[0-9]{10}" maxlength="10" required
+              oninvalid="this.setCustomValidity('Please enter a valid 10-digit mobile number')"
+              oninput="this.setCustomValidity('')"/>
+          </div>
+          
+          <div class="spacer"></div>
+
+          <div class="input_row">
+            <input class="form_input" type="text" name="player_3_name" placeholder="PLAYER 3 NAME" required/>
+            <input
+              class="form_input"
+              type="tel"
+              name="player_3_contact"
+              placeholder="CONTACT NUMBER"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              required
+              oninvalid="this.setCustomValidity('Enter a valid mobile number')"
+              oninput="this.setCustomValidity('')"
+            />
+          </div>
+          
+          <div class="spacer"></div>
+
+          <button type="submit" class="submit_btn" id="submitBtn">SUBMIT</button>
+          <div class="loader" id="loader"></div>
+        </form>
+
+        <div class="event_details">
+          <p class="details_line_1">11 OCT | 11:00 AM | ONWARDS</p>
+          <p class="details_line_2">MANDI MAHAL, INDIRA NAGAR, KHAMMAM</p>
+        </div>
+
+        <div class="deadline_banner">
+          <p>*REGISTRATIONS WILL BE CLOSED BY 7 OCT</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div class="popup" id="popup">
+      <div class="popup_content" id="popup_content">
+        <p id="popup_message"></p>
+        <button onclick="closePopup()">OK</button>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("tournamentForm");
+      const popup = document.getElementById("popup");
+      const popupContent = document.getElementById("popup_content");
+      const popupMessage = document.getElementById("popup_message");
+      const submitBtn = document.getElementById("submitBtn");
+      const loader = document.getElementById("loader");
+      const scrollIndicator = document.querySelector('.scroll-indicator');
+
+      // Hide scroll indicator after user starts scrolling
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+          scrollIndicator.style.display = 'none';
+        } else {
+          scrollIndicator.style.display = 'block';
+        }
+      });
+
+      // Auto-hide scroll indicator after 5 seconds
+      setTimeout(() => {
+        scrollIndicator.style.display = 'none';
+      }, 5000);
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        
+        // Show loading state
+        submitBtn.style.display = "none";
+        loader.style.display = "block";
+
+        // Validate phone numbers
+        const phoneFields = form.querySelectorAll('input[type="tel"]');
+        let isValid = true;
+        
+        for (let field of phoneFields) {
+          if (!/^\d{10}$/.test(field.value)) {
+            showPopup("📱 Please enter a valid 10-digit contact number.", false);
+            field.focus();
+            isValid = false;
+            break;
+          }
+        }
+        
+        if (!isValid) {
+          submitBtn.style.display = "block";
+          loader.style.display = "none";
+          return;
+        }
+
+        // Check for duplicate names
+        const nameFields = form.querySelectorAll('input[type="text"]:not([name="team_name"])');
+        const names = Array.from(nameFields).map(field => field.value.trim().toLowerCase());
+        const duplicateNames = findDuplicates(names);
+        
+        if (duplicateNames.length > 0) {
+          showPopup("❌ Candidate already exist", false);
+          submitBtn.style.display = "block";
+          loader.style.display = "none";
+          return;
+        }
+
+        // Check for duplicate phone numbers
+        const phoneNumbers = Array.from(phoneFields).map(field => field.value.trim());
+        const duplicatePhones = findDuplicates(phoneNumbers);
+        
+        if (duplicatePhones.length > 0) {
+          showPopup("❌ Contact number already exist.", false);
+          submitBtn.style.display = "block";
+          loader.style.display = "none";
+          return;
+        }
+
+        try {
+          const formData = new FormData(form);
+
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData,
+          });
+
+          if (response.ok) {
+            showPopup("✅ Successfully submitted! We'll contact you soon.", true);
+            form.reset();
+          } else {
+            throw new Error('Form submission failed');
+          }
+        } catch (error) {
+          showPopup("❌ Something went wrong. Please try again.", false);
+        } finally {
+          submitBtn.style.display = "block";
+          loader.style.display = "none";
+        }
+      });
+
+      // Function to find duplicates in an array
+      function findDuplicates(arr) {
+        return arr.filter((item, index) => arr.indexOf(item) !== index && item !== "");
+      }
+
+      function showPopup(message, success = true) {
+        popup.style.display = "flex";
+        popupMessage.textContent = message;
+        popupContent.className = success
+          ? "popup_content success"
+          : "popup_content error";
+      }
+
+      function closePopup() {
+        popup.style.display = "none";
+      }
+
+      // Clear form when navigating back
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+          form.reset();
+        }
+      });
+
+      // Improved input validation for better UX
+      const telInputs = document.querySelectorAll('input[type="tel"]');
+      telInputs.forEach(input => {
+        input.addEventListener('input', function() {
+          this.value = this.value.replace(/[^0-9]/g, '');
+          if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
